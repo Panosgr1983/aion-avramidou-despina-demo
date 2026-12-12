@@ -20,6 +20,71 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",syste
 .burger{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;cursor:pointer;transition:transform .35s ease}
 .burger:hover{transform:rotate(90deg)}
 .burger.open{transform:rotate(135deg)}
+section{--reveal-y:14px}
+.hero{position:relative;min-height:clamp(560px,86vh,820px);display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 9s linear}
+.hero-bg img.on{opacity:1;transform:scale(1)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,color-mix(in srgb,var(--ink) 94%,transparent) 0%,color-mix(in srgb,var(--ink) 76%,transparent) 38%,color-mix(in srgb,var(--ink) 38%,transparent) 70%,color-mix(in srgb,var(--ink) 10%,transparent) 92%)}
+.hero-inner{position:relative;z-index:2;max-width:1152px;margin:0 auto;padding:0 24px 72px;width:100%;color:var(--paper)}
+.slides{position:relative;max-width:620px}
+.slide{display:none}.slide.on{display:block;animation:fade .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.slide .k{color:var(--accent2)}
+.slide h1{margin-bottom:20px;text-shadow:0 2px 24px color-mix(in srgb,var(--ink) 55%,transparent)}
+.slide p{font-size:1.06rem;color:color-mix(in srgb,var(--paper) 88%,transparent);max-width:34rem;margin-bottom:32px}
+.dots{display:flex;gap:10px;margin-top:36px}
+.dots button{width:38px;height:3px;border:0;background:color-mix(in srgb,var(--paper) 32%,transparent);cursor:pointer;border-radius:2px;transition:.3s}
+.dots button.on{background:var(--accent2);width:56px}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:54px;height:54px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--paper) 70%,transparent);background:color-mix(in srgb,var(--ink) 62%,transparent);color:#fff;cursor:pointer;font-size:1.35rem;backdrop-filter:blur(8px);transition:.25s}
+.hero-arrow:hover{background:var(--accent2)}
+.hero-arrow.prev{left:24px}.hero-arrow.next{right:24px}
+.svc-acc{max-width:840px}
+.svc-acc details{border-bottom:1px solid var(--line);padding:22px 0}
+.svc-acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:1.1rem;font-weight:600}
+.svc-acc summary::after{content:'+';color:var(--accent);font-size:1.4rem;transition:.25s}
+.svc-acc details[open] summary::after{content:'−'}
+.svc-acc p{margin-top:14px;font-size:.95rem;color:color-mix(in srgb,var(--ink) 74%,transparent);max-width:62ch}
+.contact{background:var(--ink);color:var(--paper)}
+.contact h2{color:var(--paper)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact iframe{width:100%;height:100%;min-height:420px;border:0;border-radius:var(--r);filter:grayscale(.4)}
+.contact input,.contact textarea{width:100%;padding:14px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);background:transparent;color:var(--paper);font:inherit;margin-bottom:12px}
+.contact button{padding:15px;background:var(--accent);color:#fff;border:0;border-radius:999px;font-weight:700;cursor:pointer;width:100%}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
+.cg form{display:grid;gap:12px}
+.cg form input,.cg form textarea{width:100%;padding:16px;border-radius:var(--r);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:#fff;color:#111;font:inherit;font-size:1rem;box-sizing:border-box;display:block}
+.cg form input::placeholder,.cg form textarea::placeholder{color:#6b7280;opacity:1}
+.cg form input:focus,.cg form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.cg form textarea{resize:vertical;min-height:110px}
+.cg form button{padding:16px;background:var(--accent);color:#fff;border:0;border-radius:var(--r);font-weight:700;font-size:1rem;cursor:pointer;width:100%;font-family:inherit}
+.cg form button:hover{filter:brightness(1.08)}
+.contact .cg form input,.contact .cg form textarea{background:#fff !important;color:#111 !important;border-color:rgba(0,0,0,.25) !important}
+.contact .cg form button{background:var(--accent) !important;color:#fff !important}
+@media(max-width:900px){.cg{grid-template-columns:1fr !important;gap:32px}}
+
+.trust-mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.trust-mq .track{display:flex;gap:48px;width:max-content;animation:scroll 28s linear infinite}
+.trust-mq .track:hover{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.trust-mq span{font-size:.9rem;white-space:nowrap;display:flex;gap:10px;align-items:center;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+@media(prefers-reduced-motion:reduce){.trust-mq .track{animation:none}}
+.bio-q{display:grid;grid-template-columns:1.1fr .9fr;gap:0;align-items:stretch}
+.bio-q .txt{padding:80px 56px;display:flex;flex-direction:column;justify-content:center}
+.bio-q .img{background-size:cover;background-position:center;min-height:520px}
+.bio-q blockquote{font-family:var(--font-d),serif;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.4;margin:24px 0 0;color:var(--accent)}
+@media(max-width:900px){.bio-q{grid-template-columns:1fr}.bio-q .img{min-height:280px}.bio-q .txt{padding:48px 24px}}
+.tl-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
+.tl-c .c{background:color-mix(in srgb,var(--accent) 7%,var(--paper));border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.tl-c b{display:block;font-family:var(--font-d),serif;font-size:1.3rem;color:var(--accent);margin-bottom:6px}
+.tl-c small{font-size:.85rem;line-height:1.5;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.faq2{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.faq2 details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq2 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;font-size:.96rem}
+.faq2 summary::after{content:'+';color:var(--accent);font-size:1.2rem}
+.faq2 details[open] summary::after{content:'−'}
+.faq2 p{margin-top:12px;font-size:.9rem;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+@media(max-width:900px){.faq2{grid-template-columns:1fr;gap:0}}
 h1,h2,h3{font-family:"Bricolage Grotesque",serif;font-weight:400;line-height:1.15;margin:0}
 h1{font-size:clamp(2.4rem,5vw,4.2rem)}
 h2{font-size:clamp(1.7rem,2.8vw,2.4rem);margin-bottom:48px}
@@ -111,7 +176,8 @@ details p{margin-top:14px;font-size:.95rem;color:color-mix(in srgb,var(--ink) 75
 input,textarea{width:100%;padding:14px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--paper) 25%,transparent);background:transparent;color:var(--paper);font:inherit;margin-bottom:12px}
 input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--paper) 45%,transparent)}
 button{padding:15px;background:var(--accent);color:#fff;border:0;border-radius:999px;font-weight:700;cursor:pointer;width:100%}
-footer{padding:32px 0;font-size:.82rem;color:color-mix(in srgb,var(--ink) 55%,transparent);border-top:1px solid var(--line)}
+footer{padding:40px 0 48px;font-size:.85rem;color:color-mix(in srgb,var(--ink) 72%,transparent);border-top:1px solid var(--line);line-height:1.6}
+footer .w{max-width:1152px;margin:0 auto;padding:0 24px}
 /* sticky mobile bar */
 .mbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--ink);padding:10px;gap:8px}
 .mbar a{flex:1;text-align:center;padding:14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
@@ -132,6 +198,22 @@ footer{padding:32px 0;font-size:.82rem;color:color-mix(in srgb,var(--ink) 55%,tr
   body{padding-bottom:76px}
   h2{margin-bottom:32px}
 }
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));grid-auto-rows:180px;gap:12px}
+.gal figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gal figure:hover img{transform:scale(1.06)}
+.gal .g0{grid-column:span 2;grid-row:span 2}
+.gal .g3{grid-column:span 2}
+.det-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;height:180px}
+.det-strip img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.gal .g0{grid-column:span 2;grid-row:span 2}.gal .g3{grid-column:span 2}.det-strip{height:110px}}
+/* contact heading contrast */
+.contact .k{color:var(--accent2,var(--accent));opacity:1}
+.contact h2{color:var(--paper);opacity:1}
+.contact p,.contact a{color:color-mix(in srgb,var(--paper) 92%,transparent)}
+.contact form button{font-size:1rem}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -145,11 +227,10 @@ footer{padding:32px 0;font-size:.82rem;color:color-mix(in srgb,var(--ink) 55%,tr
 </div></header>
 
 <section class="hero">
-  <div class="hero-bg"><img src="img/hero.jpg" alt="" class="on" data-img="0"><img src="img/service-1.jpg" alt="" class="" data-img="1"><img src="img/service-2.jpg" alt="" class="" data-img="2"></div>
+  <div class="hero-bg"><img src="img/hero-ai.png" alt="" class="on" data-img="0"><img src="img/hero-2-ai.png" alt="" class="" data-img="1"><img src="img/hero-3-ai.png" alt="" class="" data-img="2"></div>
   <button class="hero-arrow prev" aria-label="Προηγούμενη">‹</button>
   <button class="hero-arrow next" aria-label="Επόμενη">›</button>
-  <div class="hero-inner">
-    <div class="slides">
+  <div class="hero-inner"><div class="slides">
       <div class="slide on" data-i="0">
         <div class="k">Ενδοκρινολόγος</div>
         <h1>Φροντίδα με<br>σαφή βήματα.</h1>
@@ -176,22 +257,15 @@ footer{padding:32px 0;font-size:.82rem;color:color-mix(in srgb,var(--ink) 55%,tr
           <a class="b1" href="tel:2130439942">Καλέστε τώρα</a>
           <a class="b2" href="#rantevou">Ραντεβού</a>
         </div>
-      </div>
-      <div class="dots"><button class="on" data-dot="0" aria-label="Διαφάνεια 1"></button><button class="" data-dot="1" aria-label="Διαφάνεια 2"></button><button class="" data-dot="2" aria-label="Διαφάνεια 3"></button></div>
-    </div>
-  </div>
+      </div><div class="dots"><button class="on" data-dot="0" aria-label="Διαφάνεια 1"></button><button class="" data-dot="1" aria-label="Διαφάνεια 2"></button><button class="" data-dot="2" aria-label="Διαφάνεια 3"></button></div></div></div>
 </section>
 
-<div class="trust"><div class="w">
-<div><span>⏱</span><span>Πολυετής εμπειρία</span></div><div><span>📍</span><span>Γαλάτσι</span></div><div><span>✓</span><span>Εξειδικευμένη φροντίδα</span></div>
-</div></div>
+<div class="trust-mq"><div class="track"><span>⏱ Πολυετής εμπειρία</span><span>📍 Γαλάτσι</span><span>✓ Εξειδικευμένη φροντίδα</span><span>⏱ Πολυετής εμπειρία</span><span>📍 Γαλάτσι</span><span>✓ Εξειδικευμένη φροντίδα</span></div></div>
 
 <section><div class="w">
   <div class="k">Εξειδίκευση</div>
   <h2>Υπηρεσίες</h2>
-  <div class="svc">
-<div class="card"><h3>Κλινική εξέταση</h3><p>Αξιολόγηση της κατάστασης με βάση το ιστορικό και τα ευρήματα της εξέτασης. Κάθε επίσκεψη ξεκινά με ακρόαση και καταγραφή των συμπτωμάτων.</p></div><div class="card"><h3>Διαγνωστικός έλεγχος</h3><p>Επιλογή των κατάλληλων εξετάσεων με κριτήριο τι θα αλλάξει τη θεραπευτική απόφαση, όχι εξετάσεις για το αρχείο.</p></div><div class="card"><h3>Πλάνο θεραπείας</h3><p>Συζήτηση των επιλογών μαζί σας, με σαφή εξήγηση πλεονεκτημάτων και κινδύνων πριν ληφθεί απόφαση.</p></div><div class="card"><h3>Παρακολούθηση</h3><p>Τακτικός επανέλεγχος με καταγραφή της πορείας και προσαρμογή της αγωγής όταν χρειάζεται.</p></div><div class="card"><h3>Ενημέρωση ασθενούς</h3><p>Γραπτές οδηγίες μετά από κάθε επίσκεψη, ώστε να μη βασίζεστε στη μνήμη της συζήτησης.</p></div><div class="card"><h3>Δεύτερη γνώμη</h3><p>Ανασκόπηση φακέλου και εξετάσεων χωρίς πίεση, για περιπτώσεις όπου υπάρχει αμφιβολία ως προς το επόμενο βήμα.</p></div>
-  </div>
+<div class="svc-acc"><details><summary>Κλινική εξέταση</summary><p>Αξιολόγηση της κατάστασης με βάση το ιστορικό και τα ευρήματα της εξέτασης. Κάθε επίσκεψη ξεκινά με ακρόαση και καταγραφή των συμπτωμάτων.</p></details><details><summary>Διαγνωστικός έλεγχος</summary><p>Επιλογή των κατάλληλων εξετάσεων με κριτήριο τι θα αλλάξει τη θεραπευτική απόφαση, όχι εξετάσεις για το αρχείο.</p></details><details><summary>Πλάνο θεραπείας</summary><p>Συζήτηση των επιλογών μαζί σας, με σαφή εξήγηση πλεονεκτημάτων και κινδύνων πριν ληφθεί απόφαση.</p></details><details><summary>Παρακολούθηση</summary><p>Τακτικός επανέλεγχος με καταγραφή της πορείας και προσαρμογή της αγωγής όταν χρειάζεται.</p></details><details><summary>Ενημέρωση ασθενούς</summary><p>Γραπτές οδηγίες μετά από κάθε επίσκεψη, ώστε να μη βασίζεστε στη μνήμη της συζήτησης.</p></details><details><summary>Δεύτερη γνώμη</summary><p>Ανασκόπηση φακέλου και εξετάσεων χωρίς πίεση, για περιπτώσεις όπου υπάρχει αμφιβολία ως προς το επόμενο βήμα.</p></details></div>
 </div></section>
 
 <section class="alt" id="rantevou"><div class="w">
@@ -204,17 +278,7 @@ footer{padding:32px 0;font-size:.82rem;color:color-mix(in srgb,var(--ink) 55%,tr
   </div>
 </div></section>
 
-<section><div class="w bio">
-  <div class="bio-img"><img src="img/service-3.jpg" alt=""></div>
-  <div>
-    <div class="k">Ο ιατρός</div>
-    <h2 style="margin-bottom:20px">Βιογραφικό</h2>
-    <p style="color:color-mix(in srgb,var(--ink) 78%,transparent)">ΑΒΡΑΜΙΔΟΥ ΔΕΣΠΟΙΝΑ — Ενδοκρινολόγος, Βέικου 15-17. Η επικοινωνία γίνεται τηλεφωνικά ή από τη φόρμα, με σαφή ενημέρωση για τα επόμενα βήματα.</p>
-    <div class="tl">
-      <div><b>Σπουδές</b><small>Ιατρική Σχολή</small></div><div><b>Ειδίκευση</b><small>Εκπαίδευση στην ειδικότητα</small></div><div><b>Σήμερα</b><small>Συνεχής κλινική πράξη</small></div>
-    </div>
-  </div>
-</div></section>
+<section><div class="bio-q"><div class="txt"><div class="k">Ο ιατρός</div><h2 style="margin-bottom:20px">Βιογραφικό</h2><p style="color:color-mix(in srgb,var(--ink) 78%,transparent)">ΑΒΡΑΜΙΔΟΥ ΔΕΣΠΟΙΝΑ — Ενδοκρινολόγος, Βέικου 15-17. Η επικοινωνία γίνεται τηλεφωνικά ή από τη φόρμα, με σαφή ενημέρωση για τα επόμενα βήματα.</p><div class="tl-c"><div class="c"><b>Σπουδές</b><small>Ιατρική Σχολή</small></div><div class="c"><b>Ειδίκευση</b><small>Εκπαίδευση στην ειδικότητα</small></div><div class="c"><b>Σήμερα</b><small>Συνεχής κλινική πράξη</small></div></div></div><div class="img" style="background-image:url('img/space-ai.png')"></div></div></section>
 
 <section class="alt"><div class="w">
   <div class="k">Η προσέγγιση</div>
@@ -236,19 +300,30 @@ footer{padding:32px 0;font-size:.82rem;color:color-mix(in srgb,var(--ink) 55%,tr
 <section class="alt"><div class="w">
   <div class="k">Χρήσιμες πληροφορίες</div>
   <h2>Συχνές ερωτήσεις</h2>
-  <div class="faq">
-<details><summary>Χρειάζομαι παραπεμπτικό;</summary><p>Για ιδιωτική επίσκεψη δεν απαιτείται. Αν χρησιμοποιείτε ασφαλιστικό φορέα, ρωτήστε τηλεφωνικά πριν το ραντεβού.</p></details><details><summary>Τι να έχω μαζί μου;</summary><p>Πρόσφατες εξετάσεις, λίστα φαρμάκων και τυχόν γνωματεύσεις από άλλους ιατρούς.</p></details><details><summary>Πόσο διαρκεί η επίσκεψη;</summary><p>Η πρώτη επίσκεψη διαρκεί 20 έως 30 λεπτά. Οι επανεξετάσεις συνήθως λιγότερο.</p></details><details><summary>Πόσο συχνά χρειάζεται επανέλεγχος;</summary><p>Εξαρτάται από τη διάγνωση. Το διάστημα ορίζεται σε κάθε επίσκεψη και καταγράφεται στις οδηγίες.</p></details><details><summary>Τι γίνεται σε επείγον περιστατικό;</summary><p>Επικοινωνήστε τηλεφωνικά. Αν δεν απαντήσει το ιατρείο, απευθυνθείτε σε εφημερεύον νοσοκομείο.</p></details><details><summary>Μπορώ να αλλάξω ραντεβού;</summary><p>Ναι, με έγκαιρη ενημέρωση ώστε η ώρα να δοθεί σε άλλον ασθενή.</p></details>
+  <div class="faq2"><details><summary>Χρειάζομαι παραπεμπτικό;</summary><p>Για ιδιωτική επίσκεψη δεν απαιτείται. Αν χρησιμοποιείτε ασφαλιστικό φορέα, ρωτήστε τηλεφωνικά πριν το ραντεβού.</p></details><details><summary>Τι να έχω μαζί μου;</summary><p>Πρόσφατες εξετάσεις, λίστα φαρμάκων και τυχόν γνωματεύσεις από άλλους ιατρούς.</p></details><details><summary>Πόσο διαρκεί η επίσκεψη;</summary><p>Η πρώτη επίσκεψη διαρκεί 20 έως 30 λεπτά. Οι επανεξετάσεις συνήθως λιγότερο.</p></details><details><summary>Πόσο συχνά χρειάζεται επανέλεγχος;</summary><p>Εξαρτάται από τη διάγνωση. Το διάστημα ορίζεται σε κάθε επίσκεψη και καταγράφεται στις οδηγίες.</p></details><details><summary>Τι γίνεται σε επείγον περιστατικό;</summary><p>Επικοινωνήστε τηλεφωνικά. Αν δεν απαντήσει το ιατρείο, απευθυνθείτε σε εφημερεύον νοσοκομείο.</p></details><details><summary>Μπορώ να αλλάξω ραντεβού;</summary><p>Ναι, με έγκαιρη ενημέρωση ώστε η ώρα να δοθεί σε άλλον ασθενή.</p></details></div>
+
+</div></section>
+
+<section><div class="w">
+  <div class="k">Ο χώρος</div>
+  <h2>Περάστε μια βόλτα</h2>
+  <div class="gal">
+    <figure class="g0"><img src="img/gallery-1-ai.png" alt="" loading="lazy"></figure><figure class="g1"><img src="img/service-ai-3.png" alt="" loading="lazy"></figure><figure class="g2"><img src="img/gallery-2-ai.png" alt="" loading="lazy"></figure><figure class="g3"><img src="img/service-ai-4.png" alt="" loading="lazy"></figure><figure class="g4"><img src="img/gallery-3-ai.png" alt="" loading="lazy"></figure><figure class="g5"><img src="img/detail-1-ai.png" alt="" loading="lazy"></figure>
   </div>
 </div></section>
 
+<div class="det-strip"><img src="img/detail-1-ai.png" alt="" loading="lazy"><img src="img/hero-2-ai.png" alt="" loading="lazy"><img src="img/detail-2-ai.png" alt="" loading="lazy"><img src="img/hero-3-ai.png" alt="" loading="lazy"><img src="img/detail-3-ai.png" alt="" loading="lazy"><img src="img/hero-ai.png" alt="" loading="lazy"></div>
+
 <section class="contact" id="ep"><div class="w">
-  <div class="k" style="color:var(--accent2)">Επικοινωνία</div>
+  
+  <div class="k">Επικοινωνία</div>
   <h2>Κλείστε το ραντεβού σας</h2>
   <div class="cg">
     <div>
+      <p style="font-size:1.4rem;margin:0 0 18px"><a href="tel:2130439942" style="text-decoration:none">213 043 9942</a></p>
       <p style="margin-bottom:16px">Τράλλεων 114, Γαλάτσι</p>
-      <p style="font-size:1.4rem;font-family:'Bricolage Grotesque',serif"><a href="tel:2130439942" style="text-decoration:none">213 043 9942</a></p>
-      <img src="img/space.jpg" alt="" style="width:100%;border-radius:var(--r);margin-top:28px">
+      
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=23.74%2C38.01%2C23.76%2C38.03&layer=mapnik" loading="lazy" title="Χάρτης"></iframe>
     </div>
     <form id="f">
       <input name="name" placeholder="Ονοματεπώνυμο" required>
