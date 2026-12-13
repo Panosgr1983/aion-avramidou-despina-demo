@@ -18,11 +18,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"ΑΒΡΑΜΙΔΟΥ ΔΕΣΠΟΙΝΑ","medicalSpecialty":"Ενδοκρινολόγος","telephone":"213 043 9942","address":{"@type":"PostalAddress","streetAddress":"Τράλλεων 114, Γαλάτσι","addressLocality":"Γαλάτσι","addressRegion":"Αττική"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Πρέπει να είμαι νηστικός;","acceptedAnswer":{"@type":"Answer","text":"Για τις περισσότερες ορμονικές εξετάσεις ναι — θα ενημερωθείτε κατά το ραντεβού."}},{"@type":"Question","name":"Χρειάζομαι υπερηχογράφημα;","acceptedAnswer":{"@type":"Answer","text":"Εξαρτάται από την εξέταση και το ιστορικό· αποφασίζεται στην επίσκεψη."}},{"@type":"Question","name":"Παίρνω αγωγή· τη σταματώ;","acceptedAnswer":{"@type":"Answer","text":"Όχι χωρίς οδηγία. Ενημερώστε τι παίρνετε στο ραντεβού."}},{"@type":"Question","name":"Δέχεστε ΕΟΠΥΥ;","acceptedAnswer":{"@type":"Answer","text":"Ναι — καλέστε στο 213 043 9942 για διαθεσιμότητα."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage%20Grotesque:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:hsl(32 24% 11%);--paper:hsl(34 40% 97%);--accent:hsl(32 50% 34%);--accent2:hsl(206 42% 44%);--soft:hsl(32 26% 94%);--line:color-mix(in srgb,var(--ink) 12%,transparent);--r:6px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 .w{max-width:1152px;margin:0 auto;padding:0 24px}
 .hdr-right{display:flex;align-items:center;gap:14px;color:var(--ink)}
 .burger-wrap{display:none}
@@ -91,6 +91,60 @@ section{--reveal-y:40px}
 .qt-dots span{width:24px;height:2px;background:var(--line)}
 .qt-dots span.on{background:var(--accent)}
 
+
+/* ═══ INTERACTION LAYER — εφέ, hover, reveals, micro-interactions ═══ */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+/* Reveal on scroll */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.contact[data-reveal],footer[data-reveal],section[data-reveal]:last-of-type{transform:none}
+[data-reveal].in{opacity:1;transform:none}
+[data-reveal][data-delay="1"]{transition-delay:.08s}[data-reveal][data-delay="2"]{transition-delay:.16s}[data-reveal][data-delay="3"]{transition-delay:.24s}[data-reveal][data-delay="4"]{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1!important;transform:none!important}}
+/* Card hover — lift + accent edge + underline sweep */
+.card,.st,.c,.item,.svc-num .item,.svc-img .c,.tl-c .c{position:relative;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .3s}
+.card::after,.svc-img .c::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);border-radius:0 0 var(--r) var(--r);transition:width .4s var(--ease-out)}
+.card:hover::after,.svc-img .c:hover::after{width:100%}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px color-mix(in srgb,var(--ink) 32%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.svc-img .c:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px color-mix(in srgb,var(--ink) 32%,transparent)}
+.svc-img img{transition:transform .6s var(--ease-out)}
+.svc-img .c:hover img{transform:scale(1.05)}
+.st:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 16px 36px -18px color-mix(in srgb,var(--ink) 26%,transparent)}
+/* Buttons — press feedback + shine */
+.b1,.b2,button{position:relative;overflow:hidden;transition:transform .22s var(--ease-spring),filter .25s,box-shadow .3s}
+.b1:active,.b2:active,button:active{transform:scale(.96)}
+.b1::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease-out)}
+.b1:hover::before{transform:translateX(120%)}
+/* Gallery hover — zoom + caption sheen */
+.gal figure{transition:transform .5s var(--ease-out),box-shadow .5s}
+.gal figure:hover{box-shadow:0 20px 44px -18px color-mix(in srgb,var(--ink) 40%,transparent)}
+.gal img{transition:transform .7s var(--ease-out)}
+.gal figure:hover img{transform:scale(1.08)}
+/* Details/FAQ open animation */
+details[open] p{animation:faqIn .4s var(--ease-out)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+summary::after{transition:transform .3s var(--ease-out)}
+details[open] summary::after{transform:rotate(45deg)}
+/* Nav links underline */
+header a:not(.tel):not(.logo){position:relative}
+header a:not(.tel):not(.logo)::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width .3s var(--ease-out)}
+header a:hover::after{width:100%}
+/* Logo micro-lift */
+.mk img.logo{transition:transform .35s var(--ease-spring)}
+.mk:hover img.logo{transform:scale(1.03)}
+/* Trust/gallery image loading fade */
+img{opacity:1}
+img[loading="lazy"]{transition:opacity .5s}
+/* Slider arrows bigger hit + glow */
+.hero-arrow{transition:transform .25s var(--ease-spring),background .25s,box-shadow .25s}
+.hero-arrow:hover{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent2) 28%,transparent)}
+/* Scroll progress bar (thin accent at top) */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);width:0;z-index:9999;transition:width .12s linear}
+/* Cursor-follow spotlight on contact form button */
+button:hover{filter:brightness(1.08)}
+/* Slide-in from side for split hero images */
+@keyframes imgSlide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.off-img img.on,.ed-img img.on{animation:imgSlide .8s var(--ease-out)}
+
 .hero{position:relative;min-height:clamp(560px,86vh,820px);display:flex;align-items:flex-end;overflow:hidden}
 .hero-bg{position:absolute;inset:0}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 9s linear}
@@ -150,10 +204,10 @@ section{--reveal-y:40px}
 .faq-n .it::before{content:'0' counter(q);position:absolute;left:0;top:24px;font-family:var(--font-d),serif;font-size:1.1rem;color:var(--accent)}
 .faq-n h3{font-size:1rem;margin-bottom:8px}
 .faq-n p{font-size:.92rem;color:color-mix(in srgb,var(--ink) 74%,transparent)}
-h1,h2,h3{font-family:"Bricolage Grotesque",serif;font-weight:400;line-height:1.15;margin:0}
+h1,h2,h3{font-family:"Noto Serif",serif;font-weight:400;line-height:1.15;margin:0}
 h1{font-size:clamp(2.4rem,5vw,4.2rem)}
 h2{font-size:clamp(1.7rem,2.8vw,2.4rem);margin-bottom:48px}
-h3{font-size:1.05rem;font-family:"Inter",sans-serif;font-weight:600}
+h3{font-size:1.05rem;font-family:"Source Sans 3",sans-serif;font-weight:600}
 p{margin:0}
 .k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-weight:600}
 section{padding:96px 0}
@@ -164,7 +218,7 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper
 header.scrolled{background:color-mix(in srgb,var(--paper) 97%,transparent);box-shadow:0 6px 24px -18px color-mix(in srgb,var(--ink) 60%,transparent)}
 header.scrolled .n{padding-top:10px;padding-bottom:10px}
 .n{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;max-width:1152px;margin:0 auto;transition:padding .3s ease}
-.mk{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque",serif;font-size:1.15rem;letter-spacing:.02em}
+.mk{display:flex;align-items:center;gap:12px;font-family:"Noto Serif",serif;font-size:1.15rem;letter-spacing:.02em}
 .badge{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;background:var(--accent);color:#fff;font-size:1.1rem}
 .mk img.logo{height:44px;width:auto;display:block}
 @media(max-width:640px){.mk img.logo{height:38px}}
@@ -217,7 +271,7 @@ header.scrolled .n{padding-top:10px;padding-bottom:10px}
 .tl{display:flex;gap:0;margin-top:40px;border-top:2px solid var(--line);padding-top:24px}
 .tl div{flex:1;padding-right:16px;position:relative}
 .tl div::before{content:'';position:absolute;top:-31px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.tl b{display:block;font-family:"Bricolage Grotesque",serif;font-size:1.4rem;color:var(--accent);margin-bottom:4px}
+.tl b{display:block;font-family:"Noto Serif",serif;font-size:1.4rem;color:var(--accent);margin-bottom:4px}
 .tl small{font-size:.82rem;color:color-mix(in srgb,var(--ink) 65%,transparent);line-height:1.5;display:block}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
@@ -226,7 +280,7 @@ header.scrolled .n{padding-top:10px;padding-bottom:10px}
 /* quotes */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 figure{margin:0;background:var(--paper);padding:32px;border-radius:var(--r);border:1px solid var(--line)}
-blockquote{margin:0;font-family:"Bricolage Grotesque",serif;font-size:1.2rem;line-height:1.5}
+blockquote{margin:0;font-family:"Noto Serif",serif;font-size:1.2rem;line-height:1.5}
 figcaption{margin-top:16px;font-size:.82rem;color:var(--accent);font-weight:600}
 /* faq */
 .faq{max-width:800px}
@@ -315,7 +369,7 @@ footer .w{max-width:1152px;margin:0 auto;padding:0 24px}
   </div>
 </div></header>
 
-<section class="hero">
+<section data-reveal class="hero">
   <div class="hero-bg"><img src="img/hero-1.jpg" alt="Ενδεικτική απεικόνιση επαγγελματία υγείας" class="on" data-img="0"><img src="img/hero-2.jpg" alt="Ενδεικτική απεικόνιση αίθουσας αναμονής ιατρείου" class="" data-img="1"><img src="img/hero-3.jpg" alt="Ενδεικτική απεικόνιση εισόδου ιατρείου" class="" data-img="2"></div>
   <button class="hero-arrow prev" aria-label="Προηγούμενη">‹</button>
   <button class="hero-arrow next" aria-label="Επόμενη">›</button>
@@ -351,7 +405,7 @@ footer .w{max-width:1152px;margin:0 auto;padding:0 24px}
 
 <div class="trust-cards"><div class="grid"><div class="item"><span class="i">✦</span><span class="l">Τράλλεων 114, Γαλάτσι</span></div><div class="item"><span class="i">◈</span><span class="l">Υπερηχογράφημα θυρεοειδούς</span></div><div class="item"><span class="i">✓</span><span class="l">ΕΟΠΥΥ</span></div><div class="item"><span class="i">◉</span><span class="l">Εργαστηριακή τεκμηρίωση</span></div></div></div>
 
-<section><div class="w">
+<section data-reveal><div class="w">
   <div class="k">Εμπειρία ασθενών</div>
   <div class="qt-min">
     <blockquote>Μου εξήγησε τα πάντα με ηρεμία. Έφυγα χωρίς απορίες.</blockquote>
@@ -361,13 +415,13 @@ footer .w{max-width:1152px;margin:0 auto;padding:0 24px}
   <p style="font-size:.72rem;color:color-mix(in srgb,var(--ink) 48%,transparent);text-align:center">Ενδεικτικό περιεχόμενο.</p>
 </div></section>
 
-<section><div class="w">
+<section data-reveal><div class="w">
   <div class="k">Εξειδίκευση</div>
   <h2>Υπηρεσίες</h2>
 <div class="svc-img"><div class="c"><img src="img/svc-1.jpg" alt="Ενδεικτική απεικόνιση: Έλεγχος θυρεοειδούς"><div class="t"><h3>Έλεγχος θυρεοειδούς</h3><p>Υποθυρεοειδισμός, υπερθυρεοειδισμός και όζοι με υπερηχογράφημα.</p></div></div><div class="c"><img src="img/svc-2.jpg" alt="Ενδεικτική απεικόνιση: Μεταβολικό σύνδρομο"><div class="t"><h3>Μεταβολικό σύνδρομο</h3><p>Αξιολόγηση σακχάρου, λιπιδίων και σωματικής σύστασης.</p></div></div><div class="c"><img src="img/svc-3.jpg" alt="Ενδεικτική απεικόνιση: Διαβήτης τύπου 2"><div class="t"><h3>Διαβήτης τύπου 2</h3><p>Διάγνωση, ρύθμιση και παρακολούθηση.</p></div></div><div class="c"><img src="img/service-ai-4.png" alt="Ενδεικτική απεικόνιση: Οστεοπόρωση"><div class="t"><h3>Οστεοπόρωση</h3><p>Εκτίμηση οστικής πυκνότητας και σχεδιασμός αγωγής.</p></div></div><div class="c"><img src="img/service-ai-5.png" alt="Ενδεικτική απεικόνιση: Ορμονικές διαταραχές"><div class="t"><h3>Ορμονικές διαταραχές</h3><p>Διερεύνηση κόπωσης, βάρους και ενδοκρινικών συμπτωμάτων.</p></div></div><div class="c"><img src="img/service-ai-6.png" alt="Ενδεικτική απεικόνιση: Παρακολούθηση αγωγής"><div class="t"><h3>Παρακολούθηση αγωγής</h3><p>Τακτικοί εργαστηριακοί έλεγχοι για προσαρμογή δόσεων.</p></div></div></div>
 </div></section>
 
-<section class="alt" id="rantevou"><div class="w">
+<section data-reveal class="alt" id="rantevou"><div class="w">
   <div class="k">Ραντεβού</div><h2>Πώς κλείνετε ραντεβού</h2>
   <div class="bk-split">
     <div class="side">
@@ -383,9 +437,9 @@ footer .w{max-width:1152px;margin:0 auto;padding:0 24px}
   </div>
 </div></section>
 
-<section><div class="w bio"><div><div class="k">Η γιατρός</div><h2 style="margin-bottom:20px">Ενδοκρινολογία με εργαστηριακή τεκμηρίωση</h2><p style="color:color-mix(in srgb,var(--ink) 78%,transparent)">Ο έλεγχος ξεκινά από τις μετρήσεις: ορμονικός έλεγχος και υπερηχογράφημα θυρεοειδούς όπου χρειάζεται, με σχέδιο αντιμετώπισης που εξηγείται βήμα-βήμα. Γίνονται δεκτά περιστατικά ΕΟΠΥΥ.</p></div><div class="bio-img"><img src="img/bio.jpg" alt="Ενδεικτική απεικόνιση επαγγελματία υγείας">></div></div></section>
+<section data-reveal><div class="w bio"><div><div class="k">Η γιατρός</div><h2 style="margin-bottom:20px">Ενδοκρινολογία με εργαστηριακή τεκμηρίωση</h2><p style="color:color-mix(in srgb,var(--ink) 78%,transparent)">Ο έλεγχος ξεκινά από τις μετρήσεις: ορμονικός έλεγχος και υπερηχογράφημα θυρεοειδούς όπου χρειάζεται, με σχέδιο αντιμετώπισης που εξηγείται βήμα-βήμα. Γίνονται δεκτά περιστατικά ΕΟΠΥΥ.</p></div><div class="bio-img"><img src="img/bio.jpg" alt="Ενδεικτική απεικόνιση επαγγελματία υγείας">></div></div></section>
 
-<section class="alt"><div class="w">
+<section data-reveal class="alt"><div class="w">
   <div class="k">Η προσέγγιση</div>
   <h2>Πώς λειτουργεί η επίσκεψη</h2>
   <div class="steps">
@@ -393,13 +447,13 @@ footer .w{max-width:1152px;margin:0 auto;padding:0 24px}
   </div>
 </div></section>
 
-<section class="alt"><div class="w">
+<section data-reveal class="alt"><div class="w">
   <div class="k">Χρήσιμες πληροφορίες</div>
   <h2>Συχνές ερωτήσεις</h2>
   <div class="faq-n"><div class="it"><h3>Πρέπει να είμαι νηστικός;</h3><p>Για τις περισσότερες ορμονικές εξετάσεις ναι — θα ενημερωθείτε κατά το ραντεβού.</p></div><div class="it"><h3>Χρειάζομαι υπερηχογράφημα;</h3><p>Εξαρτάται από την εξέταση και το ιστορικό· αποφασίζεται στην επίσκεψη.</p></div><div class="it"><h3>Παίρνω αγωγή· τη σταματώ;</h3><p>Όχι χωρίς οδηγία. Ενημερώστε τι παίρνετε στο ραντεβού.</p></div><div class="it"><h3>Δέχεστε ΕΟΠΥΥ;</h3><p>Ναι — καλέστε στο 213 043 9942 για διαθεσιμότητα.</p></div></div>
 </div></section>
 
-<section class="contact" id="ep" data-sec="contact"><div class="w">
+<section data-reveal class="contact" id="ep" data-sec="contact"><div class="w">
   
   <div class="k">Επικοινωνία</div>
   <h2>Κλείστε το ραντεβού σας</h2>
@@ -497,5 +551,26 @@ if(_f)_f.addEventListener('submit',async function(e){
     if(!r.ok)throw 0;s.textContent='Στάλθηκε. Θα επικοινωνήσουμε.';f.reset();}
   catch(err){s.textContent='Δεν στάλθηκε — καλέστε '+"213 043 9942";}
 });
+</script>
+
+<script>
+/* INTERACTIONS: reveal, scroll progress, tilt */
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar = document.createElement("div"); bar.className="scroll-progress"; document.body.appendChild(bar);
+  function onScroll(){ var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (h>0 ? (window.scrollY/h*100) : 0) + "%"; }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }); }, {threshold:.12, rootMargin:"0px 0px -60px 0px"});
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); }); }
+  if (!reduce && window.matchMedia("(hover:hover)").matches) {
+    var max = 6;
+    document.querySelectorAll(".card, .svc-img .c").forEach(function(c){
+      c.addEventListener("mousemove", function(e){ var r=c.getBoundingClientRect(); var px=(e.clientX-r.left)/r.width-.5; var py=(e.clientY-r.top)/r.height-.5; c.style.transform="translateY(-6px) rotateX("+(-py*max)+"deg) rotateY("+(px*max)+"deg)"; });
+      c.addEventListener("mouseleave", function(){ c.style.transform=""; });
+    });
+  }
+})();
 </script>
 </body></html>
