@@ -1,0 +1,114 @@
+[
+ {
+  "slot": "hero-1",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-H9lg5Noj660.jpg",
+  "credit": "Photo by Fotos on Unsplash",
+  "alt": "a woman in a white coat"
+ },
+ {
+  "slot": "people-1",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-hgD5IfjyIt8.jpg",
+  "credit": "Photo by Eben Kassaye on Unsplash",
+  "alt": "a woman holding a pair of scissors in her hands"
+ },
+ {
+  "slot": "people-2",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-SuhBIRBEewI.jpg",
+  "credit": "Photo by Fotos on Unsplash",
+  "alt": "a man holding a phone"
+ },
+ {
+  "slot": "svc-1",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-60UVwyDyXSM.jpg",
+  "credit": "Photo by National Cancer Institute on Unsplash",
+  "alt": "a woman with a stethoscope talking to another woman"
+ },
+ {
+  "slot": "hero-2",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-ibZ2QiKkEsg.jpg",
+  "credit": "Photo by Vitaly Gariev on Unsplash",
+  "alt": "Doctor consults with mother and child in office"
+ },
+ {
+  "slot": "hero-3",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-HoneMAhhCXI.jpg",
+  "credit": "Photo by Maxim Tolchinskiy on Unsplash",
+  "alt": "text"
+ },
+ {
+  "slot": "bio",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-kinSYGfBSzc.jpg",
+  "credit": "Photo by Bermix Studio on Unsplash",
+  "alt": "a doctor examining a child's stomach with a stethoscope"
+ },
+ {
+  "slot": "svc-2",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-iyeUwItlIPk.jpg",
+  "credit": "Photo by Vitaly Gariev on Unsplash",
+  "alt": "Doctor consults with patient in medical office"
+ },
+ {
+  "slot": "svc-3",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-lDH1fxwguxw.jpg",
+  "credit": "Photo by Vitaly Gariev on Unsplash",
+  "alt": "Doctor using stethoscope to examine patient's chest"
+ },
+ {
+  "slot": "people-3",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-U4FyCp3-KzY.jpg",
+  "credit": "Photo by Piron Guillaume on Unsplash",
+  "alt": "medical professionals working"
+ },
+ {
+  "slot": "gallery-1",
+  "source": "pool",
+  "rel": "health/health-p11.jpg",
+  "credit": "Unsplash pool",
+  "alt": "κλινική συζήτηση"
+ },
+ {
+  "slot": "gallery-2",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-qYqmbQwwXJo.jpg",
+  "credit": "Photo by Stephen Andrews on Unsplash",
+  "alt": "white digital device at 2 00"
+ },
+ {
+  "slot": "gallery-3",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-EiL21cqvo58.jpg",
+  "credit": "Photo by Vitaly Gariev on Unsplash",
+  "alt": "Doctor examines a young boy with his mother present"
+ },
+ {
+  "slot": "detail-1",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-9k8LwRIavQk.jpg",
+  "credit": "Photo by Austin on Unsplash",
+  "alt": "A cell phone sitting on top of a desk"
+ },
+ {
+  "slot": "detail-2",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-eqTmD-baDkU.jpg",
+  "credit": "Photo by Joachim Schnürle on Unsplash",
+  "alt": "A close up of a medical paper with a graph on it"
+ },
+ {
+  "slot": "contact",
+  "source": "unsplash",
+  "rel": "cache/health/health-u-8WYkI3cEZm8.jpg",
+  "credit": "Photo by Vitaly Gariev on Unsplash",
+  "alt": "Doctor writing on a patient's chart"
+ }
+]
